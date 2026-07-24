@@ -1,96 +1,71 @@
-<h1 align="center">
-  <span style="background: linear-gradient(to right, #1e3c72, #2a5298); -webkit-background-clip: text; color: transparent;">
-    📚💻 GRUPO 1 – GESTIÓN DE LIBROS 💻📚
-  </span>
-</h1>
+# Gestlibros
 
-## 🎯 Objetivo General  
-Aplicar **Scrum, XP, GitHub y desarrollo web colaborativo** para entregar un **CRUD funcional en Django**, trabajando en equipo, simulando una planificación ágil y dejando evidencia del aprendizaje técnico y organizacional.  
+Gestor CRUD de biblioteca personal construido con Django: alta, listado, edición y eliminación de libros.
 
----
+![Demo](docs/Animation.gif)
 
-## 👥 Equipo de Trabajo  
+## Características principales
 
-| Rol            | Integrante         | Responsabilidad |
-|----------------|-------------------|-----------------|
-| 🧑‍💼 Scrum Master | **José Hernández** | Facilitar procesos y asegurar prácticas ágiles |
-| 👩‍💼 Product Owner | **Yasumy Pastor** | Definir la visión del producto y priorizar requerimientos |
-| 👩‍💻 Dev 1        | **Alexa Montenegro** | HTML + CSS (templates, estructura visual y estilos en `style.css`) |
-| 👨‍💻 Dev 2        | **Jack Cruz** | Backend (Models, Views, lógica CRUD en Django, validaciones y mensajes) |
-| 👨‍💻 Dev 3        | **Alejandro Cerdán** | Rutas (`urls.py`) + Pruebas unitarias (`tests.py`, TDD básico) |
+- Listado de libros registrados
+- Alta de nuevos libros (título, autor, fecha de publicación, género)
+- Edición de libros existentes
+- Eliminación de libros
+- Validaciones de modelo: el título solo admite letras y espacios, el autor admite letras, espacios, puntos, guiones y apóstrofes, y la fecha de publicación no puede ser futura
 
----
+## Stack tecnológico
 
-## 📊 Metodología Scrum  
+- Python 3.13
+- Django 5.2.5
+- SQLite3
+- HTML / CSS
 
-- 📅 **Sprint:** 5 días  
-- 📝 **Eventos:** Sprint Planning, ≥4 Daily Meetings, Sprint Review y Retrospectiva  
-- 📌 **Artefactos:** Sprint Goal, Sprint Backlog (Trello), Incremento visible (la app CRUD funcionando)  
+## Instalación
 
-<p align="center">
-  <img src="https://media.giphy.com/media/dWesBcTLavkZuG35MI/giphy.gif" width="400" alt="Scrum Animation">
-</p>
+Requiere Python 3.13 instalado y disponible en el PATH. Los comandos están pensados para PowerShell en Windows.
 
----
+```powershell
+git clone https://github.com/Hernandz09/Gestlibros_django.git
+cd Gestlibros_django
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-## 🗂️ Lineamientos del Proyecto  
+La aplicación queda disponible en `http://127.0.0.1:8000/`.
 
-🔹 **Repositorio en GitHub** con ramas:  
-- `main`  
-- `develop`  
-- ramas específicas por cada desarrollador  
+> Si PowerShell bloquea la activación del entorno virtual con un error de política de ejecución, corré `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` antes de `Activate.ps1` y reintentá.
 
-🔹 **Framework elegido:** 🐍 Django (Python)  
-🔹 **Video final:** 🎥 15 a 25 min con explicación de cada integrante  
+## Estructura del proyecto
 
----
+```
+Gestlibros_django/
+├── gestion_libros/        # Configuración del proyecto Django
+│   ├── settings.py        # Ajustes globales (apps, base de datos, estáticos)
+│   ├── urls.py             # Enrutador raíz, incluye las URLs de la app libros
+│   ├── wsgi.py / asgi.py   # Puntos de entrada para despliegue
+├── libros/                 # App con la lógica de negocio
+│   ├── models.py           # Modelo Libro y validadores personalizados
+│   ├── views.py             # Vistas de listado, alta, edición y eliminación
+│   ├── urls.py               # Rutas de la app (/, /nuevo/, /editar/<pk>/, /eliminar/<pk>/)
+│   ├── admin.py               # Registro del modelo en el panel de administración
+│   ├── migrations/             # Historial de migraciones de la base de datos
+│   ├── static/style.css         # Hoja de estilos de la app
+│   └── templates/libros/         # Plantillas HTML (lista, formulario, confirmación de borrado)
+├── docs/Animation.gif      # Recurso visual para este README
+├── manage.py                # Utilidad de línea de comandos de Django
+└── requirements.txt          # Dependencias del proyecto
+```
 
-## 📚 Proyecto Asignado  
+## Posibles mejoras futuras
 
-**Grupo 1 – Gestión de Libros**  
-- **Campos obligatorios del modelo `Libro`:**  
-  - Título  
-  - Autor  
-  - Género  
-  - Fecha de publicación  
+- Agregar autenticación de usuarios para restringir el acceso al CRUD
+- Cubrir `tests.py` con pruebas automatizadas de modelo y vistas
+- Migrar a una base de datos productiva (PostgreSQL) para despliegue
+- Agregar paginación y búsqueda en el listado de libros
+- Externalizar `SECRET_KEY` y `DEBUG` a variables de entorno
 
-- **Objetivo técnico:** Construir un sistema donde el usuario pueda **registrar, visualizar, actualizar y eliminar libros** de forma dinámica y persistente en la base de datos.  
+## Autor
 
----
-
-## ⚙️ Funcionalidades esperadas  
-
-✅ Crear libro  
-✅ Listar libros  
-✅ Editar libro  
-✅ Eliminar libro  
-✅ Estilo básico con CSS  
-⭐ **Bonus:** Validaciones y mensajes de confirmación  
-
-<p align="center">
-  <img src="https://media.giphy.com/media/QBd2kLB5qDmysEXre9/giphy.gif" width="300" alt="Books animation">
-</p>
-
----
-
-## 🚀 Tecnologías utilizadas  
-
-- **Backend:** 🐍 Python (Django)  
-- **Frontend:** 🎨 HTML + CSS  
-- **Base de datos:** 📂 SQLite3  
-- **Control de versiones:** 🧭 Git & GitHub  
-- **Gestión ágil:** 📋 Scrum + XP (TDD, Pair Programming, Refactorización)  
-
----
-
-## 📹 Video Final  
-👉 Duración entre **15 y 25 minutos** mostrando:  
-- Explicación de cada rol y su código  
-- Evidencia del uso de Scrum y XP  
-- Demostración de la aplicación funcionando  
-
-<p align="center">
-  <img src="https://media.giphy.com/media/ZVik7pBtu9dNS/giphy.gif" width="450" alt="Video Demo Animation">
-</p>
-
-
+José Ignacio Hernández — [GitHub: Hernandz09](https://github.com/Hernandz09)
