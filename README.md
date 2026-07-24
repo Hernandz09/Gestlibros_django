@@ -2,7 +2,7 @@
 
 Gestor CRUD de biblioteca personal construido con Django: alta, listado, edición y eliminación de libros.
 
-![Demo](docs/Animation.gif)
+![Demo](docs/Ejemplo01.gif)
 
 ## Características principales
 
